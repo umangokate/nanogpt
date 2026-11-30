@@ -114,7 +114,7 @@ class BiagramLanguageModel(nn.Module):
         super().__init__()
         self.token_embedding_table = nn.Embedding(vocab_size,n_embed)
         self.position_embedding = nn.Embedding(block_size,n_embed)
-        self.blocks = nn.Sequential(*[Block(n_embed,n_head) for _ in range(n_layers)])                            )
+        self.blocks = nn.Sequential(*[Block(n_embed,n_head) for _ in range(n_layers)])
         self.ln = nn.LayerNorm(n_embed)
         self.lm_head = nn.Linear(n_embed,vocab_size)
         
@@ -162,4 +162,4 @@ for step in range(1000):
     optimizer.step()
     print(loss.item())
 
-print(decode(m.generate(idx=torch.zeros((1,1),dtype=torch.long),max_new_tokens=1000)[0].tolist()))
+print(decode(m.generate(idx=torch.zeros((1,1),dtype=torch.long,device=device),max_new_tokens=1000)[0].tolist()))
